@@ -14,22 +14,16 @@ from src.main.api.models.login_user_request import LoginUserRequest
 
 class TestCreditUser:
     def test_credit_user(self, db_session: Session, api_manager, user_credit):
-        create_user_request, account_response, credit_user_request = user_credit
-
         credit_user_response = api_manager.user_steps.credit(
-            username=create_user_request.username,
-            password=create_user_request.password,
-            credit_request=credit_user_request
+            username=user_credit.create_user_request.username,
+            password=user_credit.create_user_request.password,
+            credit_request=user_credit.credit_user_request
         )
-        assert credit_user_response.amount == 5000
 
+        assert credit_user_response.amount == user_credit.credit_user_request.amount
 
-        credit_from_db = Account.get_account_by_id(db_session, account_response.id)
-        assert credit_from_db.balance == 5000, "Баланс в БД после кредита некорректный"
-
-
-
-
+        credit_from_db = Account.get_account_by_id(db_session, user_credit.account_response.id)
+        assert credit_from_db.balance == user_credit.credit_user_request.amount, "Баланс в БД после кредита некорректный"
 
 
 # class TestCreditUser:

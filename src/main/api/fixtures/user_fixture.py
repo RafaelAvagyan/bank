@@ -1,5 +1,6 @@
 import pytest
 
+from src.main.api.fixtures.models.user_fixture_model import UserCreditFixture
 from src.main.api.models.create_user_request import CreateUserRequest
 from src.main.api.models.credit_repay_request import CreditRepayRequest
 from src.main.api.models.credit_user_request import CreditUserRequest
@@ -68,7 +69,11 @@ def user_credit(api_manager, credit_role):
         termMonths=12
     )
 
-    return credit_role, account_response, credit_user_request
+    return UserCreditFixture(
+        create_user_request=credit_role,
+        account_response=account_response,
+        credit_user_request=credit_user_request
+    )
 
 @pytest.fixture
 def user_credit_repay(api_manager, user_credit):
